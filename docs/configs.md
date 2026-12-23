@@ -57,6 +57,10 @@
   `r` reloads the config.
 - **Nested tmux:** inside ssh the status bar is on top in another shade. Send keys to
   the inner tmux with `C-b C-b`.
+- **Claude Code per tab:** ⏳ working, ❓ needs you, ✅ finished (cleared when you open the tab); ❓ and ✅ also ring
+  the bell. Claude's hooks run `~/.claude/hooks/tmux-claude.sh` (linked by the installer). Turn them on once per
+  Claude config: `scripts/claude-tmux-hooks.py [settings.json]` (keeps your other hooks). With splits, the tab
+  shows the active pane's Claude.
 
 ## Neovim (`~/.config/nvim/`, no plugins)
 - **General:** relative numbers, smart case search, persistent undo, `vim.loader`
