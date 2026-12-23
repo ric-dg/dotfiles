@@ -77,6 +77,7 @@ home/.profile                                 .profile
 home/.shrc                                    .shrc
 home/.bashrc                                  .bashrc
 bin/dotpush                                   .local/bin/dotpush
+home/.claude/hooks/tmux-claude.sh             .claude/hooks/tmux-claude.sh
 home/.config/tmux/tmux.conf                   .config/dotpush/files/.tmux.conf
 home/.config/nvim/init.lua                    .config/dotpush/files/.config/nvim/init.lua
 home/.config/nvim/lsp                         .config/dotpush/files/.config/nvim/lsp

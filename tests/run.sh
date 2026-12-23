@@ -62,6 +62,28 @@ suite() { # suite SHELL
 	if command -v python3 >/dev/null; then check "bash: Option/Ctrl+arrows, Home, End, Delete" python3 "$REPO/tests/keys.py" bash; fi
 	if command -v fish >/dev/null; then check "fish files parse" fish -n "$H/.config/fish/config.fish" "$H/.config/fish/functions/fish_prompt.fish"; fi
 	if command -v tmux >/dev/null; then check "tmux config loads" tmux -L dotfiles-test -f "$H/.config/tmux/tmux.conf" start \; kill-server; fi
+	# Claude Code hook -> tmux tab icon
+	hook="$H/.claude/hooks/tmux-claude.sh"
+	check "laptop: Claude tab hook linked" linked .claude/hooks/tmux-claude.sh home/.claude/hooks/tmux-claude.sh
+	check "Claude tab hook outside tmux: silent, exit 0" sh -c 'out=$(env -u TMUX -u TMUX_PANE "$1" done) && [ -z "$out" ]' _ "$hook"
+	if command -v tmux >/dev/null; then
+		t() { tmux -L dotfiles-claude "$@"; }
+		t -f "$H/.config/tmux/tmux.conf" new-session -d -s t -n one 'sleep 60'; t new-window -t t: -n two 'sleep 60'
+		pane=$(t list-panes -t t:one -F '#{pane_id}'); sock=$(t display -p '#{socket_path},#{pid},0')
+		tab() { t list-windows -t t -F "$(t show -gv window-status-format)" | head -1; }
+		mark() { TMUX=$sock TMUX_PANE=$pane "$hook" "$1"; }
+		mark working; check "Claude tab: working" has "$(tab)" ⏳
+		check "Claude tab: waiting rings the bell" has "$(mark waiting)" terminalSequence; check "Claude tab: waiting" has "$(tab)" ❓
+		mark "done" >/dev/null; check "Claude tab: done" has "$(tab)" ✅
+		t select-window -t t:one; sleep 0.3; check "Claude tab: opening it clears done" sh -c '! printf %s "$1" | grep -q ✅' _ "$(tab)"
+		t kill-server
+	fi
+	if command -v python3 >/dev/null; then
+		echo '{"theme":"dark","hooks":{"Stop":[{"hooks":[{"type":"command","command":"mine"}]}]}}' >"$H/claude.json"
+		python3 "$REPO/scripts/claude-tmux-hooks.py" "$H/claude.json" >/dev/null
+		check "Claude hooks added, own hook and settings kept" python3 -c 'import json,sys; s=json.load(open(sys.argv[1])); h=s["hooks"]; assert s["theme"]=="dark" and h["Stop"][0]["hooks"][0]["command"]=="mine" and len(h["Stop"])==2 and len(h)==9' "$H/claude.json"
+		check "Claude hooks: second run changes nothing" has "$(python3 "$REPO/scripts/claude-tmux-hooks.py" "$H/claude.json")" '^unchanged'
+	fi
 	if command -v nvim >/dev/null; then check "nvim config loads" nvim --clean --headless -u "$H/.config/nvim/init.lua" +q; fi
 	check "git config parses" git config -f "$H/.config/git/config" --list
 	# opt-in SSH login -> tmux (a stand-in tmux prints its arguments; "shell" = no switch)
