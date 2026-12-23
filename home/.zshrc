@@ -56,6 +56,14 @@ bindkey '^[[A' up-line-or-beginning-search
 bindkey '^[OA' up-line-or-beginning-search
 bindkey '^[[B' down-line-or-beginning-search
 bindkey '^[OB' down-line-or-beginning-search
+# Keys zsh leaves unbound (it would type their tail, like ";3D", into the line). Two codes for Home/End: terminals
+# send either, depending on the mode. Checked by tests/keys.py.
+bindkey '^[[1;3D' backward-word '^[[1;3C' forward-word   # Option/Alt+Left, Right
+bindkey '^[[1;5D' backward-word '^[[1;5C' forward-word   # Ctrl+Left, Right
+bindkey '^[[1;3A' up-line-or-beginning-search '^[[1;3B' down-line-or-beginning-search   # Option/Alt+Up, Down
+bindkey '^[[H' beginning-of-line '^[OH' beginning-of-line '^[[1~' beginning-of-line
+bindkey '^[[F' end-of-line '^[OF' end-of-line '^[[4~' end-of-line
+bindkey '^[[3~' delete-char
 _zp=(${_hb:+$_hb/share} /usr/share/zsh/plugins /usr/share)
 for _d in $_zp; do
 	[[ -r $_d/zsh-autosuggestions/zsh-autosuggestions.zsh ]] || continue
