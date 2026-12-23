@@ -24,6 +24,8 @@
     with the packages `zsh-autosuggestions` and `zsh-syntax-highlighting` installed
     (Homebrew, Arch, Debian/Ubuntu, Fedora, Alpine), grey suggestions from history
     (Right arrow accepts) and command colouring, loaded only when present;
+  - Option/Alt or Ctrl + Left/Right move by word, Option/Alt + Up/Down search the history
+    like plain Up/Down, and Home, End and Delete work (`tests/keys.py` checks them);
   - `~/.config/zsh/local.zsh` is yours.
 - **macOS:** zsh stays the login shell (Apple's default); fish runs inside tmux as
   elsewhere, and `zsh` is there when you prefer it. `install.sh` also compiles a
@@ -35,7 +37,8 @@
   - `t [name]` attaches to or creates a tmux session;
   - the once-per-boot missing-tools line;
   - loads `~/.config/sh/local.sh`.
-- **`~/.bashrc`:** sources `~/.shrc`, then every `~/.config/bash/*.sh`.
+- **`~/.bashrc`:** sources `~/.shrc`, binds the same Option/Alt and Ctrl + arrow keys as
+  zsh, then sources every `~/.config/bash/*.sh`.
 - **fish:**
   - a git-aware prompt (no process outside repos, one inside);
   - the zoxide and fzf init scripts are cached and regenerated only when the tool
