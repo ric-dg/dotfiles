@@ -359,7 +359,7 @@ plan() {
 save_missing() {
 	[ "$DRY" = 1 ] && return 0
 	mkdir -p "$STATE"
-	echo "$MISSING" >"$STATE/missing"
+	if [ -n "$MISSING" ]; then echo "$MISSING" >"$STATE/missing"; else : >"$STATE/missing"; fi # empty = no notice
 	echo "$REPO" >"$STATE/repo" # so shell notices can name this checkout, wherever it is
 	rm -f "${XDG_RUNTIME_DIR:-/tmp}/dotfiles-warned" 2>/dev/null || true
 }
