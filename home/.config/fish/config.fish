@@ -39,6 +39,13 @@ if status is-interactive
     abbr -a ll eza -l --git --group-directories-first
     abbr -a la eza -la --git --group-directories-first
     abbr -a cat bat --paging=never --style=plain
+    function y --description 'yazi; the shell follows to the folder you quit in'
+        set -l f (mktemp); or return
+        yazi $argv --cwd-file=$f
+        set -l d (cat $f); rm -f $f
+        test -n "$d"; and test "$d" != "$PWD"; and cd $d
+        true
+    end
     abbr -a v nvim
     abbr -a g git
 end
