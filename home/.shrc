@@ -14,6 +14,13 @@ HISTSIZE=2000
 alias ls='eza --group-directories-first' ll='eza -l --git --group-directories-first'
 alias v=nvim g=git grep='grep --color=auto'
 t() { tmux new-session -A -s "${1:-main}"; }   # attach or create a tmux session
+y() {   # yazi (file manager); the shell follows to the folder you quit in (q; Q stays)
+	_yf=$(mktemp) || return
+	yazi "$@" --cwd-file="$_yf"
+	_yd=$(cat "$_yf"); rm -f "$_yf"
+	[ -z "$_yd" ] || [ "$_yd" = "$PWD" ] || cd "$_yd" || :
+	unset _yf _yd
+}
 
 # optional: csw's fast `claude` function (github.com/ric-dg/csw), if it is installed
 [ -r ~/.config/sh/csw.sh ] && . ~/.config/sh/csw.sh

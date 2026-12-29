@@ -38,6 +38,7 @@ user with [mise](https://mise.jdx.dev). `-` = not packaged there (mise or by han
 |---|---|---|---|---|---|---|
 | mosh | mosh | mosh | mosh | mosh | mosh | - |
 | dash | dash | dash | dash | dash | - | - |
+| yazi | yazi | - | - | yazi | yazi | yazi |
 
 ## lsp
 
@@ -67,5 +68,5 @@ user with [mise](https://mise.jdx.dev). `-` = not packaged there (mise or by han
 | scrcpy | scrcpy | - | - | scrcpy | scrcpy | - |
 
 Group meanings: **core** = what the shell/editor/terminal configs use; **dev** = linting
-and GitHub CLI; **extra** = mosh, dash; **android** = adb/scrcpy for the helper scripts;
+and GitHub CLI; **extra** = mosh, dash, yazi; **android** = adb/scrcpy for the helper scripts;
 **lsp** = Neovim language servers (each starts only while you edit its file type).

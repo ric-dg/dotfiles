@@ -1,0 +1,23 @@
+#!/bin/sh
+# clip: copy text to the clipboard of the computer you sit at, also through ssh and tmux.
+#
+#   command | clip        clip file...
+#
+# Through ssh the text travels inside the terminal (OSC 52): the terminal must allow it (iTerm2: Settings, General,
+# Selection, "Applications in terminal may access clipboard"). In tmux, tmux passes it on to the terminal attached now.
+# Some terminals refuse large texts (about 75 kB and more); use scp for files.
+set -eu
+t=$(mktemp)
+trap 'rm -f "$t"' EXIT
+cat -- "$@" >"$t"
+
+done=0
+if [ -n "${TMUX-}" ] && tmux load-buffer -w "$t" 2>/dev/null; then done=1; fi
+if [ -z "${SSH_CONNECTION-}" ]; then   # this computer's own clipboard
+	if command -v pbcopy >/dev/null 2>&1; then
+		pbcopy <"$t"; done=1
+	elif [ -n "${WAYLAND_DISPLAY-}" ] && command -v wl-copy >/dev/null 2>&1; then
+		wl-copy <"$t"; done=1
+	fi
+fi
+[ "$done" = 1 ] || { printf '\033]52;c;%s\a' "$(base64 <"$t" | tr -d '\n')" >"${CLIP_TTY:-/dev/tty}"; }

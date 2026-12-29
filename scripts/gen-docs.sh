@@ -28,7 +28,7 @@ HDR
 	cat <<'FTR'
 
 Group meanings: **core** = what the shell/editor/terminal configs use; **dev** = linting
-and GitHub CLI; **extra** = mosh, dash; **android** = adb/scrcpy for the helper scripts;
+and GitHub CLI; **extra** = mosh, dash, yazi; **android** = adb/scrcpy for the helper scripts;
 **lsp** = Neovim language servers (each starts only while you edit its file type).
 FTR
 } >docs/tools.md

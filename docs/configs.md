@@ -35,6 +35,7 @@
   - a prompt that starts no processes;
   - aliases `ls`/`ll` (eza), `v` (nvim), `g` (git), `grep --color`;
   - `t [name]` attaches to or creates a tmux session;
+  - `y` opens yazi, a file manager; quit with `q` and the shell is in the folder you were in (also in fish);
   - the once-per-boot missing-tools line;
   - loads `~/.config/sh/local.sh`.
 - **`~/.bashrc`:** sources `~/.shrc`, binds the same Option/Alt and Ctrl + arrow keys as
@@ -99,5 +100,7 @@ win:
 
 ## Other
 - **`bin/dotpush host…`:** copies the server set (tmux, Neovim, vim) over ssh.
+- **`bin/clip`:** `command | clip` or `clip file` copies to the clipboard of the computer you sit at, also from a
+  server through ssh (OSC 52) and from tmux.
 - **Konsole:** Ctrl+Tab / Ctrl+Shift+Tab switch tabs, if Konsole is installed.
 - **`bin/android-*.sh`:** adb/scrcpy helpers, with the `android` group.

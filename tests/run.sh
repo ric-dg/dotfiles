@@ -32,6 +32,10 @@ suite() { # suite SHELL
 	check "laptop: .profile linked" linked .profile home/.profile
 	check "laptop: tmux linked" linked .config/tmux/tmux.conf home/.config/tmux/tmux.conf
 	check "laptop: dotpush linked" linked .local/bin/dotpush bin/dotpush
+	check "laptop: clip linked" linked .local/bin/clip bin/clip
+	printf 'a b\nc' | env -u TMUX SSH_CONNECTION=x CLIP_TTY="$H/clip.out" "$REPO/bin/clip"
+	check "clip: through ssh the text goes to the terminal (OSC 52)" [ "$(cat "$H/clip.out")" = "$(printf '\033]52;c;YSBiCmM=\a')" ]
+	rm -f "$H/clip.out"
 	check "laptop: android scripts NOT linked unless the android group is selected" [ ! -e "$H/.local/bin/android-connect.sh" ]
 	check "laptop: no mise config is linked (mise keeps its own, untracked)" [ ! -e "$H/.config/mise/config.toml" ]
 	check "laptop: fish notice linked" linked .config/fish/conf.d/dotfiles.fish home/.config/fish/conf.d/dotfiles.fish
@@ -202,6 +206,7 @@ suite() { # suite SHELL
 	chmod +x "$H/fakebin/ssh"
 	PATH="$H/fakebin:$PATH" FAKEHOME="$H/remote" "$H/.local/bin/dotpush" srv >/dev/null
 	check "dotpush: tmux arrives as a real ~/.tmux.conf" sh -c '[ -f "$1/.tmux.conf" ] && [ ! -L "$1/.tmux.conf" ]' _ "$H/remote"
+	check "dotpush: clip arrives, executable" [ -x "$H/remote/.local/bin/clip" ]
 	check "dotpush: nvim and vim configs arrive" [ -f "$H/remote/.config/nvim/init.lua" ] && check "dotpush: vimrc" [ -f "$H/remote/.vimrc" ]
 	rm -rf "$H"
 
