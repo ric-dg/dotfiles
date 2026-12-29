@@ -43,7 +43,7 @@ unfunction _dotfiles_init
 unset _b _c _f
 
 # fish's abbreviations (ls, ll, v, g come from ~/.shrc)
-alias la='eza -la --git --group-directories-first' cat='bat --paging=never'
+alias la='eza -la --git --group-directories-first' cat='bat --paging=never --style=plain'
 
 # fish-like typing. Up/Down search the history for what is already typed (built in). When the packages are
 # installed: grey suggestions from history as you type (zsh-autosuggestions; Right arrow or End accepts) and command
