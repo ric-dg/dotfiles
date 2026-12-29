@@ -38,7 +38,7 @@ if status is-interactive
     abbr -a ls eza --group-directories-first
     abbr -a ll eza -l --git --group-directories-first
     abbr -a la eza -la --git --group-directories-first
-    abbr -a cat bat --paging=never
+    abbr -a cat bat --paging=never --style=plain
     abbr -a v nvim
     abbr -a g git
 end
