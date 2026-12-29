@@ -44,7 +44,7 @@ user with [mise](https://mise.jdx.dev). `-` = not packaged there (mise or by han
 
 | Command | Arch | Debian/Ubuntu | Fedora | Alpine | Homebrew | mise |
 |---|---|---|---|---|---|---|
-| lua-language-server (Neovim: `lua_ls`) | lua-language-server | - | - | lua-language-server | lua-language-server | lua-language-server |
+| lua-language-server (Neovim: `lua_ls`) | lua-language-server | - | - | - | lua-language-server | lua-language-server |
 | bash-language-server (Neovim: `bashls`) | bash-language-server | - | - | - | bash-language-server | npm:bash-language-server |
 | pyright-langserver (Neovim: `pyright`) | pyright | - | - | - | pyright | npm:pyright |
 | ruff (Neovim: `ruff`) | ruff | - | ruff | ruff | ruff | ruff |
