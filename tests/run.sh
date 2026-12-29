@@ -120,6 +120,12 @@ suite() { # suite SHELL
 	fi
 	check "root prints the hook commands" sh -c '"$@" | grep -q "dash-as-sh.hook"' _ $SH "$REPO/install.sh" root
 
+	# nothing missing: the list is empty, not a blank line (fish then said "missing" with no names)
+	mkdir -p "$H/.local/state/dotfiles"; echo android >"$H/.local/state/dotfiles/groups"
+	mkdir -p "$H/havebin"; for f in adb scrcpy; do printf '#!/bin/sh\n' >"$H/havebin/$f"; chmod +x "$H/havebin/$f"; done
+	PATH="$H/havebin:$PATH" i --profile laptop >/dev/null
+	check "nothing missing: no notice" sh -c '[ -e "$1" ] && [ ! -s "$1" ]' _ "$H/.local/state/dotfiles/missing"
+
 	# android group: selecting it links the helper scripts
 	i tools android --dry-run >/dev/null
 	mkdir -p "$H/.local/state/dotfiles"; echo "core dev extra android" >"$H/.local/state/dotfiles/groups"
